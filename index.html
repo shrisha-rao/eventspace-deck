@@ -5,16 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EventSpace Pitch Deck | High-Velocity Marketplace</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&family=Poppins:wght@600;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --power-lime: #bcff00;
-            --power-black: #050505;
-            --power-white: #ffffff;
+            --bg-white: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --accent-olive: #5A6C32;
+            --border-sand: #EBE5D8;
         }
         body {
-            background-color: var(--power-black);
-            color: var(--power-white);
+            background-color: var(--bg-white);
+            color: var(--text-dark);
             font-family: 'Inter', sans-serif;
             overflow: hidden;
             margin: 0;
@@ -33,39 +34,33 @@
             display: flex;
             opacity: 1;
         }
-        h1 { font-size: 8rem; line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase; }
-        h2 { font-size: 4rem; line-height: 1; margin-bottom: 2rem; text-transform: uppercase; color: var(--power-lime); }
+        h1 { font-size: 8rem; line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase; font-weight: 900; font-family: 'Poppins', sans-serif; }
+        h2 { font-size: 4rem; line-height: 1; margin-bottom: 2rem; color: var(--accent-olive); }
         .mono { font-family: 'JetBrains Mono', monospace; }
-        .highlight { background: var(--power-lime); color: var(--power-black); padding: 0 10px; }
-        .border-power { border: 2px solid var(--power-lime); }
-        .grid-bg {
-            background-image: linear-gradient(to right, #111 1px, transparent 1px), linear-gradient(to bottom, #111 1px, transparent 1px);
-            background-size: 40px 40px;
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0; z-index: -1;
-        }
+        .highlight { font-weight: 900; font-style: italic; }
+        .border-accent { border: 2px solid var(--accent-olive); }
         .progress-bar {
             position: fixed;
             bottom: 0;
             left: 0;
             height: 4px;
-            background: var(--power-lime);
+            background: var(--accent-olive);
             transition: width 0.3s ease;
             z-index: 100;
         }
-        .tag { font-family: 'JetBrains Mono'; font-size: 1rem; border: 1px solid #444; padding: 4px 12px; margin-right: 10px; }
-        code { color: var(--power-lime); }
+        .tag { font-family: 'JetBrains Mono'; font-size: 1rem; border: 1px solid var(--border-sand); padding: 4px 12px; margin-right: 10px; }
+        code { color: var(--accent-olive); }
+        .text-accent { color: var(--accent-olive); }
     </style>
 </head>
 <body>
 
     <div class="progress-bar" id="progress"></div>
-    <div class="grid-bg"></div>
 
     <section class="slide active">
         <div class="mono mb-4">v1.0.0 // PARIS_LAUNCH</div>
-        <h1>Event<br><span class="highlight">Space</span></h1>
-        <p class="text-2xl mt-8 max-w-2xl mono">The High-Velocity Protocol for booking short-term venues. Built for the Paris Creator Economy.</p>
+        <h1 style="font-size: 9rem; color: var(--accent-olive); text-transform: none;">Eventspace</h1>
+        <p class="text-2xl mt-8 max-w-2xl mono">The Universal Venue Protocol. Powering high-velocity venue booking, starting in Paris.</p>
         <div class="mt-12 flex">
             <span class="tag">Supabase</span>
             <span class="tag">Stripe</span>
@@ -78,35 +73,36 @@
         <h2>The Friction</h2>
         <div class="grid grid-cols-2 gap-12">
             <div>
-                <p class="text-4xl mb-6">Paris booking is stuck in <span class="line-through text-gray-600">1998</span>.</p>
-                <ul class="space-y-4 text-xl text-gray-400 mono">
+                <p class="text-4xl mb-6">Paris booking is stuck in <span class="line-through text-gray-400">1998</span>.</p>
+                <ul class="space-y-4 text-xl text-gray-500 mono">
                     <li>→ Manual price quotes (24h delay)</li>
                     <li>→ Opaque availability</li>
                     <li>→ Fragmented listing sites</li>
                     <li>→ 20% "Middle-man" fees</li>
                 </ul>
             </div>
-            <div class="border-l border-gray-800 pl-12 flex items-center">
-                <p class="text-6xl italic">"We lost the showroom because the host took 2 days to reply."</p>
+            <div class="border-l border-gray-200 pl-12 flex flex-col justify-center">
+                <p class="text-8xl font-black">15+</p>
+                <p class="text-2xl text-gray-500 mono mt-4">Hours the average person spends finding a venue for a wedding or private event.</p>
             </div>
         </div>
     </section>
 
     <section class="slide">
-        <div class="mono text-power-lime mb-4">// THE SOLUTION</div>
+        <div class="mono text-accent mb-4">// THE SOLUTION</div>
         <h2>Instant Utility</h2>
         <div class="grid grid-cols-3 gap-8">
-            <div class="p-8 border-power">
+            <div class="p-8 border-accent">
                 <h3 class="text-2xl mb-4 uppercase">Instant Book</h3>
-                <p class="text-gray-400 mono text-sm">Real-time availability via JSONB logic. No emails. Just booking.</p>
+                <p class="text-gray-500 mono text-sm">Real-time availability via JSONB logic. No emails. Just booking.</p>
             </div>
-            <div class="p-8 border-power bg-white text-black">
+            <div class="p-8 border-accent bg-zinc-800 text-white">
                 <h3 class="text-2xl mb-4 uppercase">Stripe-Native</h3>
                 <p class="mono text-sm">Automated capture & payouts. Security by design.</p>
             </div>
-            <div class="p-8 border-power">
+            <div class="p-8 border-accent">
                 <h3 class="text-2xl mb-4 uppercase">Power UI</h3>
-                <p class="text-gray-400 mono text-sm">A high-performance interface that feels like a native tool.</p>
+                <p class="text-gray-500 mono text-sm">A high-performance interface that feels like a native tool.</p>
             </div>
         </div>
     </section>
@@ -114,7 +110,7 @@
     <section class="slide">
         <h2>Technical Moat</h2>
         <div class="grid grid-cols-2 gap-8">
-            <div class="bg-zinc-900 p-6 rounded font-mono text-sm overflow-hidden">
+            <div class="bg-zinc-50 p-6 rounded font-mono text-sm overflow-hidden">
 <pre><code>// Modular Adapter Pattern
 interface IPaymentsAdapter {
   capture(id: string): Promise&lt;Result&gt;;
@@ -127,12 +123,12 @@ interface IPaymentsAdapter {
             </div>
             <div class="flex flex-col justify-center">
                 <div class="mb-6">
-                    <span class="text-power-lime font-bold text-2xl">01. Serverless Monolith</span>
-                    <p class="text-gray-400 mono">Zero dev-ops. Zero fixed costs. Profit from Tx #1.</p>
+                    <span class="text-accent font-bold text-2xl">01. Serverless Monolith</span>
+                    <p class="text-gray-500 mono">Zero dev-ops. Zero fixed costs. Profit from Tx #1.</p>
                 </div>
                 <div>
-                    <span class="text-power-lime font-bold text-2xl">02. Adapter Architecture</span>
-                    <p class="text-gray-400 mono">Swap Auth/Payments/DB in one PR. No vendor lock-in.</p>
+                    <span class="text-accent font-bold text-2xl">02. Adapter Architecture</span>
+                    <p class="text-gray-500 mono">Swap Auth/Payments/DB in one PR. No vendor lock-in.</p>
                 </div>
             </div>
         </div>
@@ -142,16 +138,16 @@ interface IPaymentsAdapter {
         <h2>The Paris Wedge</h2>
         <div class="flex space-x-12">
             <div class="flex-1">
-                <h3 class="text-8xl font-black">€1.6B</h3>
-                <p class="text-power-lime mono">Paris Business Events Market</p>
+                <h3 class="text-8xl font-black mb-4">€1.6B</h3>
+                <p class="text-accent mono">Global HQ of Events — highest venue density/km² in Europe</p>
             </div>
             <div class="flex-1">
-                <h3 class="text-8xl font-black">300%</h3>
-                <p class="text-power-lime mono">Price surge during Fashion Week</p>
+                <h3 class="text-8xl font-black mb-4">300%</h3>
+                <p class="text-accent mono">Peak demand during Fashion Week & global trade fairs</p>
             </div>
         </div>
-        <p class="mt-12 text-2xl max-w-3xl border-l-4 border-power pl-6">
-            We are starting with the "Ground Floor" strategy: Targeting independent galleries and showrooms in Le Marais and Canal Saint-Martin.
+        <p class="mt-12 text-2xl max-w-3xl border-l-4 border-accent pl-6">
+            Wedge strategy: Brand prestige via Paris showrooms first, then "trickle down" to residential & community spaces for the general public.
         </p>
     </section>
 
@@ -159,19 +155,55 @@ interface IPaymentsAdapter {
         <h2>Revenue Model</h2>
         <div class="space-y-8">
             <div class="flex items-center">
-                <div class="w-48 text-power-lime mono text-xl">PHASE 1</div>
-                <div class="text-4xl">The Vampire Attack: <span class="highlight">€1 Flat Fee</span></div>
+                <div class="w-48 text-accent mono text-xl">PHASE 1</div>
+                <div class="text-3xl">Supply Liquidity Program: <span class="highlight">€1 Flat Fee</span></div>
                 <div class="ml-auto text-gray-500 mono">Capture Supply</div>
             </div>
             <div class="flex items-center">
-                <div class="w-48 text-power-lime mono text-xl">PHASE 2</div>
-                <div class="text-4xl">8% Transaction Commission</div>
+                <div class="w-48 text-accent mono text-xl">PHASE 2</div>
+                <div class="text-3xl">8% Transaction Commission</div>
                 <div class="ml-auto text-gray-500 mono">50% cheaper than Peerspace</div>
             </div>
             <div class="flex items-center">
-                <div class="w-48 text-power-lime mono text-xl">PHASE 3</div>
-                <div class="text-4xl">Host Pro SaaS (€49/mo)</div>
+                <div class="w-48 text-accent mono text-xl">PHASE 3</div>
+                <div class="text-3xl">Host Pro SaaS (€49/mo)</div>
                 <div class="ml-auto text-gray-500 mono">Advanced Analytics</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide">
+        <h2>The Roadmap</h2>
+        <div class="grid grid-cols-3 gap-8">
+            <div class="p-8 border-accent">
+                <div class="mono text-accent text-sm mb-4">PHASE 1</div>
+                <h3 class="text-2xl mb-4 uppercase">Paris Pilot</h3>
+                <p class="text-gray-500 mono text-sm mb-3">Q3–Q4 2026</p>
+                <ul class="space-y-2 text-gray-500 mono text-sm">
+                    <li>→ Onboard 50 Founding Venues in Paris</li>
+                    <li>→ €1 Genesis Fee to prove transaction velocity</li>
+                    <li>→ Adapter Pattern finalized for city scaling</li>
+                </ul>
+            </div>
+            <div class="p-8 border-accent bg-zinc-800 text-white">
+                <div class="mono text-accent text-sm mb-4">PHASE 2</div>
+                <h3 class="text-2xl mb-4 uppercase">Trust Layer</h3>
+                <p class="text-zinc-300 mono text-sm mb-3">Q1 2027</p>
+                <ul class="space-y-2 text-zinc-300 mono text-sm">
+                    <li>→ €1M liability insurance per booking</li>
+                    <li>→ 8% commission + guest service fees</li>
+                    <li>→ iCal multi-calendar sync to reduce cancellations</li>
+                </ul>
+            </div>
+            <div class="p-8 border-accent">
+                <div class="mono text-accent text-sm mb-4">PHASE 3</div>
+                <h3 class="text-2xl mb-4 uppercase">Life Events</h3>
+                <p class="text-gray-500 mono text-sm mb-3">Q3 2027</p>
+                <ul class="space-y-2 text-gray-500 mono text-sm">
+                    <li>→ Weddings, birthdays, private dinners</li>
+                    <li>→ London, Berlin + New York nodes activated</li>
+                    <li>→ Host Pro SaaS launch (€49/mo)</li>
+                </ul>
             </div>
         </div>
     </section>
@@ -179,25 +211,25 @@ interface IPaymentsAdapter {
     <section class="slide">
         <h2>The Trajectory</h2>
         <table class="w-full text-left mono text-xl border-collapse">
-            <tr class="border-b border-zinc-800 text-gray-500">
+            <tr class="border-b border-zinc-100 text-gray-500">
                 <th class="py-4">Metric</th>
-                <th class="py-4 text-power-lime">Y1</th>
-                <th class="py-4 text-power-lime">Y2</th>
-                <th class="py-4 text-power-lime">Y3</th>
+                <th class="py-4 text-accent">Y1</th>
+                <th class="py-4 text-accent">Y2</th>
+                <th class="py-4 text-accent">Y3</th>
             </tr>
-            <tr class="border-b border-zinc-800">
+            <tr class="border-b border-zinc-100">
                 <td class="py-4">Venues</td>
                 <td class="py-4">150</td>
                 <td class="py-4">800</td>
                 <td class="py-4">2,500</td>
             </tr>
-            <tr class="border-b border-zinc-800">
+            <tr class="border-b border-zinc-100">
                 <td class="py-4">GMV</td>
                 <td class="py-4">€780K</td>
                 <td class="py-4">€9M</td>
                 <td class="py-4">€38M</td>
             </tr>
-            <tr class="border-b border-zinc-800">
+            <tr class="border-b border-zinc-100">
                 <td class="py-4">Net Revenue</td>
                 <td class="py-4">€15K</td>
                 <td class="py-4">€720K</td>
@@ -207,18 +239,18 @@ interface IPaymentsAdapter {
     </section>
 
     <section class="slide">
-        <div class="mono text-power-lime mb-4">// THE FOUNDERS</div>
+        <div class="mono text-accent mb-4">// THE FOUNDERS</div>
         <h2>Builder x Operator</h2>
         <div class="grid grid-cols-2 gap-12">
-            <div class="border-2 border-white p-8">
+            <div class="border-2 border-accent p-8">
                 <h3 class="text-4xl mb-2 uppercase">[YOUR NAME]</h3>
-                <p class="text-power-lime mono">CTO / Technical Architect</p>
-                <p class="mt-4 text-gray-400">Architected the EventSpace engine. Expert in high-performance full-stack systems and $0 infra scaling.</p>
+                <p class="text-accent mono">CTO / Technical Architect</p>
+                <p class="mt-4 text-gray-500">Architected the EventSpace engine. Expert in high-performance full-stack systems and $0 infra scaling.</p>
             </div>
-            <div class="border-2 border-white p-8">
+            <div class="border-2 border-accent p-8">
                 <h3 class="text-4xl mb-2 uppercase">PERSON B</h3>
-                <p class="text-power-lime mono">COO / Paris Growth</p>
-                <p class="mt-4 text-gray-400">Driving Paris supply acquisition and host relations. Boots on the ground in the French market.</p>
+                <p class="text-accent mono">COO / Paris Growth</p>
+                <p class="mt-4 text-gray-500">Driving Paris supply acquisition and host relations. Boots on the ground in the French market.</p>
             </div>
         </div>
         <div class="mt-12 text-center">
